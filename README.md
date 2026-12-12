@@ -82,18 +82,3 @@ End-to-end data analytics project analyzing **3,900 retail customer transactions
 5. **Redundancy Removal:** Dropped `promo_code_used` after confirming it matched `discount_applied` across all 3,900 rows.
 
 ---
-
-## How to Run Locally
-
-1. **Install Python dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **Set up PostgreSQL:** Create the `analytics_project` database (default connection string in the notebook and scripts is `postgresql+psycopg2://sanskrutiborade@localhost:5432/analytics_project`; override with `DATABASE_URL` in `make_charts.py` if needed).
-3. **Run the notebook:** Execute [customer_shopping_behaviour_ananlysis.ipynb](customer_shopping_behaviour_ananlysis.ipynb) to clean the raw CSV, generate `customer_clean.csv`, and load the `shopping` table into PostgreSQL.
-4. **Run SQL analysis & regenerate charts:**
-   - Execute the queries in [analytitcs.sql](analytitcs.sql) against `analytics_project.shopping`.
-   - Regenerate all charts into `charts/`:
-     ```bash
-     python make_charts.py
-     ```
